@@ -1,0 +1,42 @@
+[
+  {
+    "file": "welcome.mp3",
+    "duration": 13.824,
+    "voiced_frames": 464,
+    "f0_p25_p50_p75_Hz": [
+      123.1,
+      167.5,
+      202.5
+    ]
+  },
+  {
+    "file": "fr-CA-AntoineNeural.mp3",
+    "duration": 10.272,
+    "voiced_frames": 244,
+    "f0_p25_p50_p75_Hz": [
+      109.6,
+      136.8,
+      158.4
+    ]
+  },
+  {
+    "file": "fr-CA-JeanNeural.mp3",
+    "duration": 11.736,
+    "voiced_frames": 374,
+    "f0_p25_p50_p75_Hz": [
+      125.0,
+      172.0,
+      207.8
+    ]
+  },
+  {
+    "file": "fr-CA-ThierryNeural.mp3",
+    "duration": 10.344,
+    "voiced_frames": 331,
+    "f0_p25_p50_p75_Hz": [
+      120.3,
+      144.1,
+      187.1
+    ]
+  }
+]

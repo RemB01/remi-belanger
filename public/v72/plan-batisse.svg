@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="99 108 1084 544" fill="none">
+  <style>path{vector-effect:non-scaling-stroke}</style>
+  <defs>
+    <linearGradient id="structural" x1="324" y1="153" x2="853" y2="591" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a8becf"/>
+      <stop offset=".56" stop-color="#90aabe"/>
+      <stop offset="1" stop-color="#7792aa"/>
+    </linearGradient>
+    <linearGradient id="interior" x1="0" y1="240" x2="0" y2="595" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a7bdcf" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#7793aa" stop-opacity=".28"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke="#85a1b8" stroke-width=".68" opacity=".29">
+    <path d="M109 560 240 549l185-28 285 44 225 59 246-89M133 546l337 66 76 14m-296-22 481-88 428 38m-678-21 322 69m-411 28 526-105 246 54m-306 62 234-95m-876-246 410 83m-254-249 271 89m-397 111 161-219m314 134 220-66m-65 15 172 114"/>
+    <path d="M359 145v163m0 276v49m138-499v132m371-121v116m155 291v68m99-217v180M914 510l219-45M197 571l145 33"/>
+  </g>
+
+  <g stroke="url(#structural)" stroke-width="1.02" opacity=".68" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left gable and chimney -->
+    <path d="M277 317 389 155 560 267 552 284 388 170 286 319Zm9 2 102-149 164 114m-236 41-30-6m30 30v-24l92-124 130 99m-185-17 55-72 87 66m-142 6v47m-10 48v-104l65-84 88 68m-87-67v188"/>
+    <path d="M503 207v-47l23-9 22 8v79m-45-78 23 9 22-10m-22 10v54m-23-56 23-9 22 8m-45-2 23-9 22 8m-17-20v16"/>
+    <!-- Right pavilion and the projecting upper windows -->
+    <path d="M677 258 869 199 997 291l-24 6-104-67-184 50Zm8 22 184-50 104 67m-104-98v31m104 67v38m-4-14 25-5v-26M690 281l166-43 118 64m-195-23 76-15 53 23v82m-129-90v104m76-119v109m-74-99 74-15 53 23m-67-16v107m-30-100v105m-17-101v106m89-107v93m16-86v81"/>
+    <!-- Continuous balcony and fascia -->
+    <path d="M217 399v-35l146-33 113 20v37m-259-24 146 12 113 12m-161-46v48m-34-42v42m-32-36v43m115-66v45m30-39v42m34-36v37m27-32v37m21-34v37M754 353l269-36 94 44v30m-94-74v44m28-31v45m31-31v42m18-33v38"/>
+    <path d="M212 402l151-26 113 13 547-28 111 39m-922 2v13l151-22 113 12 547-44v31l111 31m-922-8 151 10 113-20m-113-12v32m660-33 111 31m-111-31-269 19-145-9-133 3"/>
+    <!-- Lower rooms, columns and split-level foundation -->
+    <path d="M212 415v130l147 26 137-15m-267-143v129m-12-127v132m19-133v126m80-121v140m38-164v174m10-145v145m11-146v134m101-151v151m-279-5v8l162 32 137-17v-10l-137 17-162-30 23-7m-11 12 150 29 124-15m-124 15v10m137-18 32-15 187-12 307 43 99-38v-10l-100 34-288-38-157 4m446 36v12m100-187v142m-17-135v140m-17-140v130m-56-146v179m-10-183v190m-26-192v192M855 411l116 15v126m-116-141v151m116-136 51-4 69-4m-91 148 23 4 99-22"/>
+    <path d="M377 436l95-9 2 125m-97-116v121m32-124v125m4-126v125m-31-121v121M940 446l18 2v106m-18-108v104m4-102v103M937 372v-69l21 11v55m-16 2v-66l13 8v56"/>
+  </g>
+
+  <g stroke="url(#interior)" stroke-width=".74" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M351 307l57-12 100-29v72m-153-35 54-12 70-18m-37-46v113m4-110v112m25-91v95m37-80v123m45-115v107m-43-59 67 20 86-16 106-16v75m-293-32 95 15 183-11 269-38m-241 44 241-33 94 45"/>
+    <path d="M759 298l25 11v67m23-101 10 8v94m82-92 4 81M617 423v116m-9-115v103m-44-94 35-3v75m-68-67 174-14v75m-112-74v86m-116 10 104-8 89 7m18-83 30 4v116m3-116v116m-3-4 64-2"/>
+    <path d="M888 454l37-2v95m-43-63 43-1m-46 24 45 1m-43 25 45 3m-71 23 91-9m-712-8 82 14m58 17 120-15"/>
+  </g>
+
+  <g stroke="#e28752" stroke-width=".87" opacity=".71" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M177 402v154m-10-155 19 1m-18 154 17 2m-12-149 4-7 4 7m-8 142 4 5 4-5M1152 359v200m-11-199 23-2m-22 199 22 4m-16-193 4-9 4 8m-8 183 4 9 4-8M1147 558l-20 5m36-207-41 6"/>
+    <path d="M739 198l130-39 127 83m-139-81 24-4m-12-13v29m-7-7 7-7 8 5m119 64v35m-3-27 3 7-6-1m21 41 115-21v89m-8-87 14-3m-15 10 9-9 4 7M173 594l113-14m648 43 122-45"/>
+    <path d="M462 301 686 124m-82 0 231 168M640 111v321m-183 6 351-2m-289-159v191m245-214v208m-115-33 29 41m-211-31 351-3" stroke-dasharray="2 5" opacity=".55"/>
+  </g>
+</svg>

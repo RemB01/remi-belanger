@@ -1,0 +1,8 @@
+@import url('/guide-r33.css');
+/* The same three-quarter avatar comes forward within its reserved space. */
+#rb-welcome-play{position:relative;width:100%;padding:0;margin:0;border:0;border-radius:0;box-shadow:none;appearance:none;background:transparent;cursor:pointer;font:inherit;color:inherit}
+#rb-welcome-play:focus-visible{outline:3px solid #ff5a0a;outline-offset:4px;border-radius:12px}
+#rb-welcome-play>.rb-face{display:block}
+.rb-welcome-speaking #rb-welcome-play .rb-face-frame{transform:scale(1.22);transform-origin:44% 4%;transition:transform .65s cubic-bezier(.2,.65,.3,1)}
+#rb-intro>.rb-welcome-audio-status{font:400 13px/1.45 var(--font-body);color:#53677a;min-height:19px;margin:8px 0}
+@media(prefers-reduced-motion:reduce){.rb-welcome-speaking #rb-welcome-play .rb-face-frame{transform:scale(1.02);transition:none}}

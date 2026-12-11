@@ -1,0 +1,425 @@
+/* Management workspace. The public vitrine has its own styles. */
+body:has(.rb-console,.rb-console-access) {margin:0;background:#f4f1ec;padding:0}
+
+.tic.rb-console,.rb-console-access {
+  --rb-base:#f4f1ec;
+  --rb-panel:#ffffff;
+  --rb-raised:#eef3f8;
+  --rb-field:#fcfdfe;
+  --rb-line:#ccd6e0;
+  --rb-control:#8295a9;
+  --rb-text:#082b57;
+  --rb-muted:#485a6e;
+  --rb-accent:#ff5a0a;
+  --rb-accent-soft:#fcebdc;
+  --rb-link:#9a350e;
+  --navy:var(--rb-text);
+  --cream:var(--rb-base);
+  --orange:var(--rb-accent);
+  color:var(--rb-text);
+  background:var(--rb-base);
+  color-scheme:light;
+  font:400 1rem/1.5 'Plus Jakarta Sans',Arial,sans-serif;
+}
+.tic.rb-console {
+  display:grid;
+  grid-template-columns:238px minmax(0,1fr);
+  min-height:100svh;
+  padding:0;
+}
+.rb-console *,.rb-console-access * {box-sizing:border-box;}
+.rb-console h1,.rb-console h2,.rb-console h3,.rb-console h4,.rb-console-access h1 {
+  color:var(--rb-text);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  letter-spacing:-.035em;
+}
+.rb-console p,.rb-console-access p {overflow-wrap:anywhere;}
+.rb-console svg,.rb-console-access svg {flex-shrink:0;}
+.rb-console button,.rb-console a,.rb-console-access a {touch-action:manipulation;}
+.rb-console button:focus-visible,.rb-console a:focus-visible,.rb-console-access a:focus-visible {
+  outline:2px solid var(--rb-link);
+  outline-offset:3px;
+}
+.rb-console-skip {position:absolute;top:.75rem;left:.75rem;z-index:30;transform:translateY(-150%);padding:.75rem;background:#fff;color:#0b1622;}
+.rb-console-skip:focus {transform:none;}
+
+.rb-console-sidebar {
+  position:sticky;
+  top:0;
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  padding:22px 13px 12px;
+  border-right:1px solid var(--rb-line);
+  background:#fcfbf8;
+}
+.rb-console .rb-console-brand {
+  display:flex;
+  align-items:center;
+  text-align:left;
+  gap:11px;
+  padding:6px 7px 20px;
+  border:0;
+  border-bottom:1px solid var(--rb-line);
+  background:none;
+  color:var(--rb-text);
+  font-weight:700;
+  line-height:1.3;
+  font-size:1rem;
+}
+.rb-console-brand svg {width:41px;height:42px;}
+.rb-console-brand small {display:block;color:var(--rb-muted);font-size:.75rem;font-weight:400;margin-top:3px;}
+.rb-nav-groups {overflow:auto;min-width:0;min-height:0;scrollbar-width:thin;padding:12px 0 5px;}
+.rb-nav-group {margin-top:15px;}
+.rb-console .rb-nav-group h2 {
+  padding:0 11px;
+  margin:0 0 4px;
+  color:var(--rb-muted);
+  font-size:.69rem;
+  font-weight:700;
+  letter-spacing:.075em;
+  text-transform:uppercase;
+}
+.rb-console .rb-nav-item {
+  display:grid;
+  width:100%;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  padding:8px 10px;
+  border:1px solid transparent;
+  border-left:2px solid transparent;
+  border-radius:7px;
+  text-align:left;
+  white-space:normal;
+  background:none;
+  color:var(--rb-text);
+  font-size:.83rem;
+  line-height:1.2;
+}
+.rb-console .rb-nav-item:hover {background:var(--rb-raised);color:var(--rb-text);}
+.rb-console .rb-nav-item[aria-current] {border-color:#c5d0dc;border-left-color:var(--rb-accent);background:#e8eff7;color:var(--rb-text);font-weight:700;}
+.rb-nav-item[aria-current] svg {color:var(--rb-link);}
+.rb-nav-count {border-radius:5px;padding:2px 6px;font-size:.75rem;color:var(--rb-link);background:var(--rb-accent-soft);}
+.rb-console-sidebar-links {
+  margin-top:auto;
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  border-top:1px solid var(--rb-line);
+  padding-top:7px;
+  font-size:.76rem;
+  color:var(--rb-muted);
+}
+.rb-console-sidebar-links :is(a,button) {display:inline-flex;align-items:center;gap:6px;min-height:40px;padding-inline:7px;background:none;border:0;color:inherit;font:inherit;}
+.rb-console-sidebar-links :is(a,button):hover {color:var(--rb-text);}
+
+.rb-console-body {min-width:0;background:var(--rb-base);}
+.rb-console-top {
+  min-height:69px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  justify-content:space-between;
+  border-bottom:1px solid var(--rb-line);
+  background:var(--rb-panel);
+  padding:8px clamp(18px,3vw,52px);
+}
+.rb-console-context {min-width:0;display:flex;align-items:center;gap:12px;font-weight:700;font-size:.9rem;}
+.rb-console-context span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rb-console-context small {font-size:.72rem;font-weight:400;color:var(--rb-link);white-space:nowrap;}
+.rb-console-top-links {flex:none;display:flex;align-items:center;gap:9px;}
+.rb-console-top-links a {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:44px;
+  padding-inline:11px;
+  border-radius:7px;
+  font-size:.81rem;
+  color:var(--rb-muted);
+}
+.rb-console-top-links a:hover {color:var(--rb-text);background:var(--rb-raised);}
+.rb-console-lang {border:1px solid var(--rb-line);}
+.rb-console .rb-console-mini,.rb-console .rb-console-bottom {display:none;}
+.rb-console-main {width:min(100%,1450px);margin-inline:auto;padding:clamp(20px,3vw,46px) clamp(18px,3vw,52px) 40px;min-width:0;}
+.rb-section-title {margin:0 0 18px;}
+.rb-section-title h1,.rb-overview-intro h1 {font-size:clamp(1.95rem,4vw,3.4rem);line-height:1.08;margin:0;font-weight:700;letter-spacing:-.055em;}
+.rb-console .tic-status {color:var(--rb-muted);margin:0 0 12px;}
+
+.rb-overview-hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(255px,.8fr);
+  align-items:end;
+  gap:32px;
+  padding:clamp(25px,4vw,54px);
+  min-height:270px;
+  border:1px solid var(--rb-line);
+  border-radius:14px;
+  background:linear-gradient(112deg,#fffcf8 10%,#f5f8fb 58%,#e5eef5);
+}
+.rb-overview-hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:url('/v72/plan-batisse.svg') right -45px center / min(68%,720px) auto no-repeat;
+  opacity:.48;
+  mask-image:linear-gradient(90deg,transparent 22%,#000 62%);
+}
+.rb-overview-hero:after {content:"";position:absolute;top:0;left:clamp(25px,4vw,54px);width:52px;height:3px;background:var(--rb-accent);}
+.rb-overview-intro p {max-width:37ch;color:var(--rb-muted);margin:12px 0 22px;font-size:1rem;}
+.rb-console .rb-console-primary,.rb-console-access .rb-console-primary {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:46px;
+  padding:10px 16px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:var(--rb-accent);
+  color:#091623;
+  font-weight:700;
+  font-size:.88rem;
+}
+.rb-console .rb-console-primary:hover,.rb-console-access .rb-console-primary:hover {background:#ff7f40;}
+.rb-overview-next {padding:17px 18px;border:1px solid var(--rb-line);border-radius:10px;background:#fffffff2;}
+.rb-overview-next div {display:flex;gap:9px;align-items:center;color:var(--rb-link);margin-bottom:8px;}
+.rb-overview-next h2,.rb-overview-panel h2 {font-size:1rem;line-height:1.3;margin:0;}
+.rb-overview-next>strong {font-size:1.04rem;display:block;overflow-wrap:anywhere;}
+.rb-overview-next p {margin:.25rem 0 0;color:var(--rb-muted);font-size:.845rem;}
+.rb-overview-next button,.rb-overview-text-action {
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  padding:4px 0 0;border:0;background:none;color:var(--rb-link);font-size:.85rem;text-align:left;
+}
+.rb-overview-next button:hover,.rb-overview-text-action:hover {text-decoration:underline;text-underline-offset:4px;}
+.rb-overview-counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-block:18px;}
+.rb-console .rb-overview-counts button {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-rows:auto auto;
+  gap:3px 10px;
+  align-items:center;
+  min-height:88px;
+  padding:14px 16px;
+  text-align:left;
+  color:var(--rb-text);
+  background:var(--rb-panel);
+  border:1px solid var(--rb-line);
+  border-radius:9px;
+}
+.rb-overview-counts button>svg:first-child {grid-row:1/3;color:var(--rb-link);}
+.rb-overview-counts span {grid-column:2;color:var(--rb-muted);font-size:.81rem;line-height:1.15;}
+.rb-overview-counts strong {grid-column:2;font-size:1.58rem;line-height:1.12;font-variant-numeric:tabular-nums;}
+.rb-count-arrow {grid-column:3;grid-row:1/3;color:var(--rb-muted);}
+.rb-console .rb-overview-counts button:hover,.rb-overview-list button:hover {background:var(--rb-raised);border-color:#7691a8;}
+.rb-overview-grid {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(235px,1fr);gap:15px;}
+.rb-overview-panel {min-width:0;background:var(--rb-panel);border:1px solid var(--rb-line);border-radius:10px;}
+.rb-overview-panel header {display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:59px;padding:5px 15px;border-color:var(--rb-line);}
+.rb-overview-panel h2 {font-size:1.06rem;}
+.rb-overview-list {list-style:none;padding:0;margin:0;}
+.rb-overview-list li+li {border-top:1px solid var(--rb-line);}
+.rb-console .rb-overview-list button {
+  width:100%;min-height:59px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;text-align:left;
+  gap:11px;border:0;background:transparent;color:var(--rb-text);padding:10px 15px;font-size:.86rem;
+}
+.rb-console .rb-overview-list button:hover {background:var(--rb-raised);}
+.rb-overview-list li:last-child button {border-radius:0 0 9px 9px;}
+.rb-overview-list button>svg {color:var(--rb-muted);}
+.rb-overview-list button strong,.rb-overview-list small {display:block;overflow-wrap:anywhere;}
+.rb-overview-list small {font-size:.75rem;color:var(--rb-muted);}
+.rb-console .rb-overview-actions button {grid-template-columns:auto minmax(0,1fr) auto;}
+.rb-overview-state {font-size:.72rem;padding:4px 7px;color:var(--rb-text);background:var(--rb-raised);border-radius:4px;text-align:center;}
+.rb-overview-state[data-status="Nouvelle"] {color:var(--rb-link);background:var(--rb-accent-soft);}
+.rb-overview-empty {padding:0 15px;color:var(--rb-muted);font-size:.86rem;}
+
+/* Un écran, un espace de travail, avec les mêmes tons pour tous les modules. */
+.rb-console .rb-reception {grid-template-columns:minmax(250px,.82fr) minmax(320px,1.45fr);gap:16px;}
+.rb-console .rb-reception-back {display:none;}
+.rb-console :is(.tic-inbox,.tic-detail,.tic-agenda,.tic-comms,.tic-kit,.erp-detail,.erp-workspace>div:first-child) {
+  min-width:0;
+  padding:clamp(15px,2vw,25px);
+  border:1px solid var(--rb-line);
+  border-radius:11px;
+  background:var(--rb-panel);
+  box-shadow:none;
+}
+.rb-console :is(.tic-project,.tic-notice,.tic-planning,.tic-connection,.tic-comms-detail,.tic-kit-grid article,.rb-mail-card,.rb-gmail,.rb-workbook,.rb-workbook details,.rb-quote-line,.rb-quote-check,.rb-quote-totals,.erp-callout,.erp-history,.erp-photos,.erp-metrics article,.growth .growth-card) {
+  background:var(--rb-raised);
+  color:var(--rb-text);
+  border-color:var(--rb-line);
+  box-shadow:none;
+  overflow-wrap:anywhere;
+}
+.rb-console :is(.tic-hint,.tic-reference,.tic-agenda p,.tic-empty,.tic-project p,.tic-comms p,.erp-eyebrow,.erp-empty,.erp-status,.erp-record small,.erp-metrics small,.growth-copy,.growth-figure figcaption) {
+  color:var(--rb-muted);
+}
+.rb-console :is(.tic-tools,.erp-toolbar,.erp-heading,.tic-gps,.erp-actions) {min-width:0;flex-wrap:wrap;}
+.rb-console :is(.tic-tools,.erp-toolbar) h2,.rb-console :is(.tic-tools,.erp-toolbar) h3 {font-size:1.12rem;}
+.rb-console .erp-heading {justify-content:flex-end;margin:0 0 12px;}
+.rb-console .erp-metrics {grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));}
+.rb-console .erp-metrics strong {color:var(--rb-text);}
+.rb-console .erp-workspace {grid-template-columns:minmax(230px,.85fr) minmax(320px,1.5fr);}
+.rb-console .erp-heading h2,.rb-console .growth-card :is(h3,h4) {color:var(--rb-text);}
+.rb-console :is(.erp-tabs,.tic-detail-actions,.tic-comms-actions) {gap:7px;margin-block:14px;}
+.rb-console :is(.tic-inbox,.tic-detail,.tic-comms,.erp,.growth) label {color:var(--rb-text);font-size:.88rem;}
+.rb-console :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  color:var(--rb-text);
+  background:var(--rb-field);
+  border-color:var(--rb-control);
+  border-radius:7px;
+  box-shadow:none;
+  font-size:1rem;
+}
+.rb-console :is(input,textarea)::placeholder {color:#5f7183;}
+.rb-console :is(input,select,textarea):focus-visible {outline:2px solid var(--rb-link);outline-offset:2px;}
+.rb-console input[type=checkbox] {accent-color:var(--rb-accent);}
+.rb-console :is(.tic-list button,.tic-agenda-list button,.erp-record,.tic-tools button,.tic-comms button,.tic-detail-actions button,.tic-archive,.tic-planning button,.erp button,.growth button:not(.growth-card),a.tic-gps,.erp-gps a) {
+  min-height:44px;
+  max-width:100%;
+  padding:8px 12px;
+  border:1px solid var(--rb-line);
+  border-radius:8px;
+  background:var(--rb-field);
+  color:var(--rb-text);
+  box-shadow:none;
+  text-shadow:none;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.rb-console :is(.tic-list button,.erp-record) :is(span,small),.rb-console .tic-agenda-list button span {color:var(--rb-muted);}
+.rb-console :is(.tic-list button,.erp-record) {text-align:left;}
+.rb-console :is(.tic-list button,.erp-record,.tic-agenda-list button,.tic-tools button,.tic-comms button,.tic-detail-actions button,.tic-archive,.tic-planning button,.erp button,.growth button):not(:disabled):hover {background:var(--rb-raised);border-color:var(--rb-control);}
+.rb-console :is(.tic-list button.active,.erp-record[aria-pressed=true],.erp-tabs button[aria-pressed=true],.growth button[aria-pressed=true],.tic-planning button[aria-pressed=true]) {
+  background:#e8eff7;border-color:var(--rb-control);box-shadow:inset 3px 0 var(--rb-accent);color:var(--rb-text);
+}
+.rb-console .btn,.rb-console .erp button.btn,.rb-console .tic-comms button.btn {
+  background:var(--rb-accent);
+  color:#091623;
+  border-color:transparent;
+  text-shadow:none;
+  border-radius:7px;
+  font-weight:700;
+  font-family:inherit;
+  box-shadow:none;
+}
+.rb-console .btn:hover,.rb-console .erp button.btn:hover,.rb-console .tic-comms button.btn:hover {background:#ff7f40;}
+.rb-console a:is(.tic-gps,.growth-link) {color:var(--rb-link);text-decoration:underline;text-underline-offset:4px;}
+.rb-console .tic-empty {display:grid;place-content:center;justify-items:center;text-align:center;min-height:200px;}
+.rb-console .tic-empty h2 {font-size:1.22rem;margin:12px 0 5px;}
+.rb-console .tic-empty p {margin:0;max-width:38ch;}
+.rb-console .tic-reference {overflow-wrap:anywhere;}
+.rb-console :is(.growth-badges span,.growth-badge,.sector-badge) {background:#e3ecf4;color:var(--rb-text);}
+.rb-console .tic-kit :is(a,summary),.rb-console .tic-planning a {color:var(--rb-link);}
+.rb-console .tic-comms-grid {min-width:0;}
+.rb-console .tic-comms-grid > * {min-width:0;}
+.rb-console-main > .erp-callout {margin:0 0 14px;}
+
+.rb-console-drawer {
+  width:min(calc(100% - 18px),480px);max-width:none;
+  max-height:calc(100dvh - 30px);
+  margin:auto auto max(9px,env(safe-area-inset-bottom));
+  padding:0;
+  border:1px solid var(--rb-line);
+  border-radius:15px;
+  color:var(--rb-text);
+  background:var(--rb-panel);
+}
+.rb-console-drawer::backdrop {background:#10264270;}
+.rb-console-drawer header {display:flex;align-items:center;justify-content:space-between;padding:7px 15px;border-color:var(--rb-line);}
+.rb-console-drawer h2 {font-size:1.13rem;margin:0;}
+.rb-console-drawer header button {width:44px;background:none;color:var(--rb-text);border:0;border-radius:6px;}
+.rb-console-drawer .rb-nav-groups,.rb-console-drawer .rb-console-sidebar-links {padding-inline:12px;}
+
+.rb-console-access {
+  display:grid;
+  place-items:center;
+  min-height:100svh;
+  padding:24px;
+  background:radial-gradient(ellipse at 80% 10%,#e6eff7,transparent 70%),var(--rb-base);
+}
+.rb-console-access>div {width:min(100%,520px);border:1px solid var(--rb-line);border-radius:14px;padding:clamp(20px,5vw,44px);background:var(--rb-panel);}
+.rb-console-access svg.v65-brand-mark {width:76px;height:77px;}
+.rb-console-access h1 {font-size:clamp(1.65rem,5vw,2.5rem);margin:14px 0;}
+.rb-console-access p {color:var(--rb-muted);margin:0 0 18px;}
+.rb-console-access .rb-access-return {display:block;width:fit-content;margin:16px 0 0;min-height:44px;color:var(--rb-link);}
+
+@media (max-width:1110px) {
+  .tic.rb-console {grid-template-columns:207px minmax(0,1fr);}
+  .rb-overview-hero {grid-template-columns:minmax(0,1fr) minmax(208px,.8fr);gap:18px;}
+}
+@media (max-width:950px) {
+  .rb-console .rb-reception,.rb-console .erp-workspace,.rb-console .tic-comms-grid {grid-template-columns:minmax(0,1fr);}
+  .rb-console .rb-reception[data-has-selection="true"] .tic-inbox,.rb-console .rb-reception[data-has-selection="false"] .tic-detail {display:none;}
+  .rb-console .rb-reception-back {display:inline-flex;align-items:center;gap:6px;margin-bottom:5px;padding:8px 0;background:none;border:0;color:var(--rb-link);}
+  .rb-overview-grid {grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:760px) {
+  .tic.rb-console {display:block;padding-bottom:calc(66px + env(safe-area-inset-bottom));}
+  .rb-console-sidebar {display:none;}
+  .rb-console-top {min-height:57px;padding:calc(4px + env(safe-area-inset-top)) 11px 4px;}
+  .rb-console .rb-console-mini {display:grid;flex:none;place-content:center;inline-size:42px;min-height:44px;padding:0;border:0;background:none;color:inherit;}
+  .rb-console-mini svg {width:33px;height:34px;}
+  .rb-console-top-links {gap:4px;margin-inline-start:auto;}
+  .rb-console-top-links a {padding-inline:7px;font-size:.74rem;}
+  .rb-console-top-links a svg {width:13px;height:13px;}
+  .rb-console-context {display:block;font-size:.81rem;line-height:1.25;}
+  .rb-console-context span,.rb-console-context small {display:block;}
+  .rb-console-context small {margin-top:2px;font-size:.67rem;}
+  .rb-console-main {padding:15px 12px 22px;}
+  .rb-console .rb-console-bottom {
+    position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
+    padding:3px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+    background:var(--rb-panel);border-top:1px solid var(--rb-line);
+  }
+  .rb-console .rb-console-bottom button {
+    width:100%;min-height:54px;display:grid;place-content:center;justify-items:center;gap:2px;
+    background:none;border:0;border-radius:7px;padding:3px 1px;color:var(--rb-muted);font-size:.68rem;font-weight:700;
+  }
+  .rb-console .rb-console-bottom button[aria-current] {background:#e8eff7;color:var(--rb-text);box-shadow:inset 0 2px var(--rb-accent);}
+  .rb-console .rb-console-bottom button[aria-current] svg {color:var(--rb-link);}
+}
+@media (max-width:560px) {
+  .rb-overview-hero {grid-template-columns:minmax(0,1fr);gap:17px;padding:20px 16px 16px;min-height:0;}
+  .rb-overview-hero:before {background-position:right -27px top 15px;background-size:98% auto;opacity:.31;}
+  .rb-overview-hero:after {left:16px;}
+  .rb-overview-intro h1 {font-size:clamp(1.8rem,8vw,2.35rem);}
+  .rb-overview-intro p {margin:8px 0 12px;font-size:.87rem;}
+  .rb-overview-intro .rb-console-primary {width:fit-content;min-height:44px;}
+  .rb-overview-next {padding:10px 12px;}
+  .rb-overview-next div {margin-bottom:3px;}
+  .rb-overview-next button {min-height:42px;padding-top:0;}
+  .rb-overview-counts {gap:6px;margin-block:10px;}
+  .rb-console .rb-overview-counts button {min-height:85px;padding:8px 7px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+  .rb-overview-counts button>svg:first-child {width:16px;height:16px;}
+  .rb-overview-counts span {font-size:.70rem;}
+  .rb-overview-counts strong {font-size:1.15rem;}
+  .rb-count-arrow {display:none;}
+  .rb-overview-grid {gap:10px;}
+  .rb-console .rb-overview-list button {gap:7px;padding-inline:10px;}
+  .rb-overview-state {font-size:.68rem;padding:3px 4px;}
+  .rb-console .erp-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+  .rb-console .erp-metrics article {padding:10px;}
+}
+@media (max-width:360px) {
+  .rb-console-top-links a:first-child {font-size:0;}
+  .rb-console-top-links a:first-child svg {width:17px;height:17px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .rb-console * {scroll-behavior:auto!important;}
+}
+.rb-console .erp-status:empty {display:none;}
+.rb-console .rb-invoice-amount {color:var(--rb-text);font-weight:700;font-variant-numeric:tabular-nums;}
+.rb-overview-intro time {text-transform:capitalize;}
+@media (max-width:760px) {
+  .rb-console .erp-workspace[data-editing="true"]>div:first-child,
+  .rb-console .erp-workspace[data-editing="false"]>.erp-detail {display:none;}
+  .rb-console .erp-actions {align-items:center;}
+}

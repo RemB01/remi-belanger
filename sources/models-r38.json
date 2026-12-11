@@ -1,0 +1,46 @@
+{
+  "fr": {
+    "reply": {
+      "subject": "Ton projet avec Rémi",
+      "body": "Bonjour,\n\nMerci pour ton message. Pour préparer la suite, peux-tu préciser le lieu du projet, les travaux souhaités et la période envisagée ?\n\nLes travaux possibles et les disponibilités seront à confirmer ensemble.\n\nRémi Bélanger\ninfo.remibelanger@gmail.com"
+    },
+    "clarify": {
+      "subject": "Quelques détails pour ton projet",
+      "body": "Bonjour,\n\nMerci pour les premiers détails. Il me manque encore :\n[Questions à compléter à partir du projet réel]\n\nTu peux répondre simplement, même si certains détails restent à préciser.\n\nRémi Bélanger\ninfo.remibelanger@gmail.com"
+    },
+    "followup": {
+      "subject": "La suite de ton projet",
+      "body": "Bonjour,\n\nJe reviens vers toi au sujet de ton projet. As-tu une question ou un détail à préciser avant de décider de la suite ?\n\nSi ton projet a changé ou si tu préfères ne pas donner suite, fais-moi signe.\n\nRémi Bélanger\ninfo.remibelanger@gmail.com"
+    },
+    "quote": {
+      "subject": "Soumission à compléter — Rémi Bélanger",
+      "body": "Bonjour,\n\nSOUMISSION À COMPLÉTER — NON CONTRACTUELLE À CE STADE\n\nClient : [nom]\nAdresse du chantier : [adresse confirmée]\nTravaux proposés : [description et quantités à valider]\nInclusions : [à préciser]\nExclusions : [à préciser]\nMatériaux et sous-traitance : [à vérifier]\nPrix avant taxes CAD : [saisi par Rémi]\nTaxes applicables : [à vérifier]\nPaiements et durée de validité : [à convenir]\nDates : [à confirmer, sans engagement automatique]\nIdentité d’entreprise et licence applicable : [à vérifier]\n\nCe document doit être complété et approuvé par l’administrateur. L’accord du client est une étape distincte.\n\nRémi Bélanger\ninfo.remibelanger@gmail.com"
+    },
+    "social": {
+      "subject": "Publication à valider",
+      "body": "À [secteur confirmé], voici [travaux réellement réalisés].\nLe besoin : [besoin du client].\nCe qui a été fait : [faits vérifiés].\nTu prépares un projet semblable ? Écris à info.remibelanger@gmail.com.\n\nAVANT PUBLICATION : vérifier les photos autorisées, les faits, les services et les mentions professionnelles applicables."
+    }
+  },
+  "en": {
+    "reply": {
+      "subject": "Your project with Rémi",
+      "body": "Hi,\n\nThank you for your message. To prepare the next steps, could you tell me where the project is, what work you have in mind and your preferred time frame?\n\nThe work and availability will need to be confirmed together.\n\nRémi Bélanger\ninfo.remibelanger@gmail.com"
+    },
+    "clarify": {
+      "subject": "A few details about your project",
+      "body": "Hi,\n\nThank you for the initial details. I still need to clarify:\n[Add questions based on the actual project]\n\nA short reply is fine, even if some details are still to be confirmed.\n\nRémi Bélanger\ninfo.remibelanger@gmail.com"
+    },
+    "followup": {
+      "subject": "Following up on your project",
+      "body": "Hi,\n\nI am following up on your project. Do you have a question or anything you would like clarified before deciding on the next step?\n\nIf your plans have changed or you would rather not proceed, please let me know.\n\nRémi Bélanger\ninfo.remibelanger@gmail.com"
+    },
+    "quote": {
+      "subject": "Quote to complete — Rémi Bélanger",
+      "body": "Hi,\n\nQUOTE TO COMPLETE — NOT A CONTRACT AT THIS STAGE\n\nClient: [name]\nProject address: [confirmed address]\nProposed work: [scope and quantities to verify]\nInclusions: [to specify]\nExclusions: [to specify]\nMaterials and subcontractors: [to verify]\nPrice before tax CAD: [entered by Rémi]\nApplicable taxes: [to verify]\nPayment terms and quote validity: [to agree]\nDates: [to confirm, with no automatic commitment]\nBusiness identity and applicable licence: [to verify]\n\nThis document must be completed and approved by the administrator. Client acceptance is a separate step.\n\nRémi Bélanger\ninfo.remibelanger@gmail.com"
+    },
+    "social": {
+      "subject": "Post for review",
+      "body": "In [confirmed area], here is [work actually completed].\nThe need: [client need].\nThe work: [verified facts].\nPlanning a similar project? Email info.remibelanger@gmail.com.\n\nBEFORE PUBLISHING: check photo permissions, facts, services and applicable professional information."
+    }
+  }
+}

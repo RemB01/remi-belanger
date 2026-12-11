@@ -1,0 +1,25 @@
+(()=>{
+ const guide=document.getElementById('rb-guide'),start=document.querySelector('[data-guide-start]'),form=document.getElementById('project-form');if(!guide||!start||!form)return;
+ const submit=form.querySelector('[type=submit]'),originalLabel=submit.textContent,stage=document.querySelector('.rb-avatar-stage'),avatar=stage.querySelector('img'),slot=guide.querySelector('.rb-guide-portrait'),message=document.getElementById('rb-guide-message'),progress=document.getElementById('rb-guide-progress'),prev=document.getElementById('rb-guide-prev'),next=document.getElementById('rb-guide-next'),end=document.getElementById('rb-guide-end'),detail=document.getElementById('rb-universe-detail'),field=document.getElementById('univers');
+ const universes={'Rénovation':'renovation','Aménagement':'amenagement','Entretien':'entretien'};
+ let active=false,index=0,timer=0;
+ const steps=[
+  {target:'.rb-welcome-choices',text:'Choisissez votre univers. Je vous accompagne, sans rien envoyer.'},
+  {target:'#rb-universe-detail',text:()=>universes[field.value]?'Votre choix : '+field.value+'. Voici les détails utiles pour ce projet.':'Choisissez d’abord rénovation, aménagement ou entretien.'},
+  {target:'#demarche',text:'On précise votre besoin ensemble, avant de confirmer les travaux et les dates.'},
+  {target:'#description',text:'Décrivez votre idée en quelques mots. Vous pouvez laisser ce champ vide pour l’essai.'},
+  {target:'#client-name',text:'Votre nom et votre courriel permettront à Rémi de vous répondre. Ici, rien ne part.'},
+  {target:'#project-form',text:'Relisez directement les champs. Terminer l’essai ne transmet aucune demande.'}
+ ];
+ function say(text){clearInterval(timer);guide.classList.remove('is-speaking');message.textContent='';if(matchMedia('(prefers-reduced-motion: reduce)').matches){message.textContent=text;return;}guide.classList.add('is-speaking');let n=0;timer=setInterval(()=>{message.textContent=text.slice(0,++n);if(n>=text.length){clearInterval(timer);guide.classList.remove('is-speaking');}},22);}
+ function choose(value){const slug=universes[value];detail.hidden=!slug;detail.querySelectorAll('article').forEach(a=>a.hidden=a.id!=='univers-'+slug);document.querySelectorAll('[data-universe]').forEach(a=>{const selected=a.dataset.universe===value;a.classList.toggle('is-selected',selected);if(selected)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});return slug;}
+ function render(){let step=steps[index];if(index===1&&!universes[field.value]){index=0;step=steps[0];}const target=document.querySelector(step.target);if(index===3||index===4){const label=form.querySelector('label[for="'+target.id+'"]');(label||target).before(guide);}else if(index===5)form.prepend(guide);else if(index===0)target.before(guide);else target.prepend(guide);guide.hidden=false;progress.textContent=(index+1)+' / '+steps.length+' · Essai sans envoi';prev.disabled=index===0;next.textContent=index===steps.length-1?'Terminer':'Continuer';next.disabled=index===0&&!universes[field.value];say(typeof step.text==='function'?step.text():step.text);guide.scrollIntoView({behavior:'instant',block:'start'});(next.disabled?document.querySelector('[data-universe]'):next).focus({preventScroll:true});}
+ function close(){if(!active)return;active=false;clearInterval(timer);delete document.documentElement.dataset.rbDemo;document.body.classList.remove('rb-guide-active');guide.classList.remove('is-speaking');stage.append(avatar);guide.hidden=true;submit.disabled=false;submit.textContent=originalLabel;end.hidden=false;end.textContent='Essai fermé. Aucune demande transmise.';start.focus({preventScroll:true});}
+ start.addEventListener('click',()=>{if(active||submit.disabled)return;active=true;index=0;end.hidden=true;document.documentElement.dataset.rbDemo='true';document.body.classList.add('rb-guide-active');slot.append(avatar);submit.disabled=true;submit.textContent='Envoi suspendu pendant l’essai';render();});
+ document.querySelectorAll('[data-universe]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();field.value=link.dataset.universe;choose(field.value);document.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false');document.getElementById('header-menu')?.classList.remove('is-open');if(active){index=1;render();}else detail.scrollIntoView({behavior:'instant',block:'start'});},true));
+ field.addEventListener('change',()=>{choose(field.value);if(active&&index<2)render();});
+ prev.addEventListener('click',()=>{if(index>0){index--;render();}});next.addEventListener('click',()=>{if(index===steps.length-1)close();else{index++;render();}});document.getElementById('rb-guide-close').addEventListener('click',close);document.addEventListener('keydown',e=>{if(active&&e.key==='Escape')close();});
+ form.addEventListener('submit',e=>{if(active){e.preventDefault();e.stopImmediatePropagation();index=5;render();}},true);
+ document.querySelector('.rb-universe-continue').addEventListener('click',e=>{if(active){e.preventDefault();index=3;render();}});
+ choose(field.value);
+})();

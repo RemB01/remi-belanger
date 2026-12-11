@@ -1,0 +1,14 @@
+/* R11 — compact navy buttons in the header. */
+.site-header .navlinks>a:not(.btn),.site-header .navlinks>a.btn,.site-header .header-universes a,.site-header .menu-toggle,.site-header .brand-controls .brand-pause,.site-header .brand-controls .brand-replay{position:relative;min-height:34px;padding:7px 11px;border:1px solid #082b57;border-top-color:#385b84;border-radius:5px;background:#082b57;color:#fff;font-size:11px;line-height:1.4;box-shadow:inset 0 1px 0 #ffffff1c,0 1px 0 #041b36,0 2px 4px #082b5712;text-shadow:0 -1px 0 #031a32;transform:none}
+.site-header .navlinks>a:not(.btn):hover,.site-header .navlinks>a.btn:hover,.site-header .header-universes a:hover,.site-header .menu-toggle:hover,.site-header .brand-controls .brand-pause:hover,.site-header .brand-controls .brand-replay:hover{background:#123f70;color:#fff;border-color:#123f70;border-top-color:#507299;box-shadow:inset 0 1px 0 #ffffff25,0 1px 0 #041b36,0 2px 5px #082b571e;text-shadow:0 -1px 0 #031a32;text-decoration:none;transform:none}
+.site-header .navlinks>a:not(.btn):active,.site-header .navlinks>a.btn:active,.site-header .header-universes a:active,.site-header .header-universes a.is-selected,.site-header .menu-toggle:active,.site-header .brand-controls .brand-pause:active,.site-header .brand-controls .brand-replay:active{background:#082b57;color:#fff;border-color:#041b36;box-shadow:inset 0 2px 4px #0005;transform:none}
+.site-header .header-universes{display:flex;justify-content:flex-end;gap:9px}
+.site-header .header-universes a{width:auto;flex:0 1 auto;min-height:36px;padding:8px 13px;font-size:12px}
+.site-header .navlinks{gap:9px}
+.site-header .brand-controls{gap:6px}
+.site-header .brand-controls .brand-pause,.site-header .brand-controls .brand-replay{min-height:32px;padding:6px 8px;font-size:11px}
+.site-header .menu-toggle{font-family:var(--font-body);font-size:13px}
+.site-header .navlinks>a:before,.site-header .header-universes a:before,.site-header .brand-controls>button:before,.site-header .brand-controls>a:before,.site-header .menu-toggle:after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+@media(max-width:900px){.site-header .header-universes{justify-content:center}.site-header .navlinks>a:not(.btn),.site-header .navlinks>a.btn{font-size:12px}}
+@media(max-width:640px){.site-header .header-universes{gap:7px}.site-header .header-universes a{padding:8px 9px;font-size:13px}.site-header .brand-controls .brand-pause,.site-header .brand-controls .brand-replay{padding-inline:7px}}
+@media(max-width:360px){.site-header .header-universes{gap:6px}.site-header .header-universes a{padding-inline:7px;font-size:12px}}

@@ -1,0 +1,4 @@
+Voix de synthèse préenregistrées pour la visite de la toiture.
+Français canadien : Microsoft fr-CA-AntoineNeural, débit −6 %, hauteur d’origine.
+Anglais canadien : Microsoft en-CA-LiamNeural, débit −3 %, hauteur d’origine.
+Source : Microsoft Edge TTS, edge-tts 7.3.1. Repères de bouche calculés sur les pistes audio.

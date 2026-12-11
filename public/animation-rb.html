@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr-CA">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3f6f9"><title>RB — Animation 3D</title><link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="viewer.css?v=r08"></head>
+<body><header><h1>RB · Animation 3D</h1><a href="/">Revenir au site</a></header><main><video id="rb-cinema" controls muted playsinline preload="auto" poster="media/rb-cinema-r04-poster.jpg" aria-label="Proposition 3D : assemblage du logo RB et mouvement de caméra"><source src="media/rb-cinema-r04.mp4" type="video/mp4">Votre navigateur ne permet pas de lire cette vidéo. <a href="media/rb-cinema-r04.mp4">Ouvrir le film</a></video><div class="controls"><button id="replay" type="button">Revoir l’animation</button><span>Film sans son · Lecture en plein écran disponible</span></div></main><footer><p>Rénovation · Aménagement · Entretien</p></footer><script>
+const film=document.getElementById('rb-cinema');film.muted=true;film.defaultMuted=true;
+document.getElementById('replay').addEventListener('click',()=>{film.currentTime=0;film.play().catch(()=>{});});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)film.play().catch(()=>{});
+</script></body></html>

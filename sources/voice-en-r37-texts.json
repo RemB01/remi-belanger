@@ -1,0 +1,15 @@
+{
+  "welcome": "Hi, I’m Rémi. Welcome! Would you like me to guide you around the site, or would you rather explore at your own pace? You can decide after this introduction. I’ll be here whenever you need a hand.",
+  "0": "Great, let’s look at it together. What’s your project? Choose the main type of work: renovation, improvements or maintenance. You can also leave it to be confirmed.",
+  "1-renovation": "What would you like to renovate or change? Tell me about the space, what’s already there, and what you’d like to change.",
+  "1-amenagement": "What space would you like to improve, and how will you use it? Tell me about the space, what’s already there, and what you’d like to change.",
+  "1-entretien": "What maintenance issue or need have you noticed? Tell me what you’re seeing, and when it started.",
+  "2": "Where is the project? A city or neighbourhood is enough. No exact address is needed at this stage. You can also choose the type of building.",
+  "3": "When would you like the work done? Give me a time frame, and let me know if your dates are flexible.",
+  "4": "What matters most to you? What result would you like? What’s essential, and what could wait?",
+  "5": "What constraints should we know about? Think about access, occupied spaces, working hours, or anything that needs to stay in place.",
+  "6": "Do you have a budget in mind? This is optional. A range helps prepare the conversation. It isn’t a price or a quote.",
+  "7": "How can Rémi reach you? You can prepare your contact details now, or add them in the final form.",
+  "8": "Here’s what you’ve prepared. Scroll through your summary to review it. You can edit it or go back to earlier steps. The button prepares the form. Nothing is sent yet.",
+  "start": "Hi, I’m Rémi. Let’s look at your project together. What type of work are you considering: renovation, improvements or maintenance? You can also leave it to be confirmed."
+}

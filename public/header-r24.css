@@ -1,0 +1,25 @@
+/* R24 — balanced desktop columns, a readable menu, mobile separation. */
+.site-header .header-grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(220px,1fr) minmax(160px,1fr);column-gap:40px;row-gap:18px;align-items:center;padding-block:22px}
+.site-header .header-grid .rb-brand{width:315px;max-width:100%;justify-self:start;min-width:0}
+.site-header .header-signature{justify-self:center;min-width:0;padding-left:28px;font-size:23px}
+.site-header .header-grid .menu-toggle{grid-column:3;grid-row:1;justify-self:end;align-self:center;min-width:142px;min-height:48px;padding:12px 24px;gap:12px;font-size:16px;line-height:1.4;letter-spacing:.01em;border-radius:999px}
+.site-header .menu-toggle .menu-icon{display:block;width:20px;height:14px;flex-shrink:0;border-block:2px solid currentColor;position:relative}
+.site-header .menu-toggle .menu-icon:before{content:"";position:absolute;inset:5px 0 auto;border-top:2px solid currentColor}
+.site-header .header-menu{grid-column:1/-1;grid-row:2;margin-top:4px}
+.site-header .menu-toggle:focus-visible{outline:3px solid #ff5a0a;outline-offset:5px}
+@media(max-width:1000px) and (min-width:641px){.site-header .header-grid{grid-template-columns:minmax(190px,1fr) minmax(185px,1fr) 126px;column-gap:26px}.site-header .header-grid .rb-brand{width:270px}.site-header .header-signature{font-size:19px;padding-left:20px}.site-header .header-grid .menu-toggle{min-width:126px;padding-inline:20px}}
+@media(max-width:640px){.site-header .header-grid{grid-template-columns:minmax(0,1fr) 94px;column-gap:26px;row-gap:18px;padding-block:16px}.site-header .header-grid .rb-brand{width:min(100%,238px);max-width:100%}.site-header .header-signature{display:none}.site-header .header-grid .menu-toggle{grid-column:2;min-width:0;width:94px;min-height:44px;padding:10px 13px;font-size:14px;gap:9px}.site-header .menu-toggle .menu-icon{width:17px;height:12px}.site-header .menu-toggle .menu-icon:before{top:4px}.site-header .header-menu{margin-top:0}}
+@media(max-width:360px){.site-header .header-grid{grid-template-columns:minmax(0,1fr) 88px;column-gap:22px}.site-header .header-grid .menu-toggle{width:88px;padding-inline:10px}}
+
+/* Four distinct services remain legible in the bilingual menu. */
+.header-universes.rb-four-services {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.header-universes.rb-four-services a {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+@media (max-width: 900px) {
+  .header-universes.rb-four-services {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}

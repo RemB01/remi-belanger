@@ -1,0 +1,9 @@
+@import url('/guide-r35.css');
+/* An immediate visual greeting, independent of permission to play audio. */
+#rb-welcome-play .rb-face-frame{transform:translateY(7px) scale(.96);transform-origin:44% 4%;transition:transform .8s cubic-bezier(.2,.65,.3,1)}
+#rb-welcome-play.is-arrived .rb-face-frame{transform:translateY(0) scale(1.14)}
+.rb-welcome-speaking #rb-welcome-play.is-arrived .rb-face-frame{transform:translateY(0) scale(1.22)}
+.rb-welcome-play-cue{position:absolute;bottom:8px;right:8px;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;min-height:36px;border:1px solid #285478;border-radius:999px;background:#082b57;color:white;box-shadow:inset 0 1px 0 #ffffff25,0 2px 8px #082b5714;font:600 14px/1.3 var(--font-body);white-space:nowrap;pointer-events:none}
+.rb-welcome-play-cue svg{flex-shrink:0}
+#rb-welcome-play:hover .rb-welcome-play-cue{background:#123e66}
+@media(prefers-reduced-motion:reduce){#rb-welcome-play .rb-face-frame,#rb-welcome-play.is-arrived .rb-face-frame,.rb-welcome-speaking #rb-welcome-play.is-arrived .rb-face-frame{transform:scale(1.14);transition:none}}

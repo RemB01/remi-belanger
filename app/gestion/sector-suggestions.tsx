@@ -1,0 +1,8 @@
+'use client';
+import {useState} from 'react';
+import type {SuggestedSlot} from '../planning';
+import type {Locale} from '../drafts';
+export default function SectorSuggestions({address,sector,duration,excludeId,onSelect,locale='fr'}:{address:string;sector:string;duration:number;excludeId?:string;onSelect:(s:SuggestedSlot)=>void;locale?:Locale}){
+ const [slots,setSlots]=useState<SuggestedSlot[]>([]),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+ return <section className="erp-callout"><h3>{locale==='en'?'Group visits in the same area':'Regrouper les visites par secteur'}</h3><button type="button" disabled={busy} onClick={async()=>{setBusy(true);try{const r=await fetch('/api/gestion/planning',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address,sector,duration,excludeId})}),d=await r.json();if(!r.ok)throw new Error(d.error);setSlots(d.slots);setNotice(locale==='en'?'Approximate postal/district grouping. Check travel time in GPS.':'Regroupement approximatif par code postal/quartier. Vérifiez le trajet dans le GPS.');}catch(e){setNotice(e instanceof Error?e.message:'Échec.');}finally{setBusy(false);}}}>{locale==='en'?'Suggest available times':'Proposer des créneaux'}</button><p role="status">{notice}</p><div className="sector-slots">{slots.map(s=><button type="button" key={s.date+s.time} onClick={()=>onSelect(s)}><strong>{s.date} · {s.time}</strong>{s.sameSector?<span className="sector-badge">{locale==='en'?'Same area — No detour':'Même secteur — Zéro détour'}</span>:<span>{locale==='en'?'Other available time':'Autre créneau disponible'}</span>}{s.neighbor&&<small>{s.neighbor}</small>}</button>)}</div></section>;
+}

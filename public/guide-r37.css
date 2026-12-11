@@ -1,0 +1,41 @@
+@import url('/guide-r33.css');
+/* Shared French/English welcome: presentation, then two visit choices. */
+.rb-welcome [hidden]{display:none!important}
+#rb-welcome-character{position:relative;width:100%;padding:0;margin:0;border:0;background:transparent}
+#rb-welcome-character>.rb-face{display:block}
+#rb-welcome-character .rb-face-frame{transform:translateY(4px) scale(.90);transform-origin:50% 50%;transition:transform .8s cubic-bezier(.2,.65,.3,1)}
+#rb-welcome-character.is-arrived .rb-face-frame{transform:translateY(0) scale(.96)}
+.rb-welcome-speaking #rb-welcome-character.is-arrived .rb-face-frame{transform:scale(.96)}
+#rb-intro-invitation{min-height:76px}
+.rb-intro-actions{flex-wrap:wrap}
+.rb-visit-header>span{grid-row:1/2}.rb-visit-header>small{grid-row:2/4;align-self:start;padding-top:10px}
+.rb-visit.rb-keyboard-active .rb-visit-header>span{grid-row:1/3;align-self:center}
+.draft{display:flex;align-items:center;justify-content:center;gap:18px}
+.rb-draft-copy{flex:1;min-width:0}
+.rb-language-switch{display:flex;align-items:center;gap:2px;flex-shrink:0;font:600 13px/1.2 var(--font-body)}
+.rb-language-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:7px;border:1px solid #ffffff70;border-radius:999px;color:#fff;text-decoration:none}
+.rb-language-switch a[aria-current=page]{color:#082b57;background:#fff}
+.rb-language-switch a:focus-visible{outline:3px solid #ff5a0a;outline-offset:3px}
+@media(max-width:640px){.draft{padding-inline:14px;gap:10px;font-size:12px}.rb-language-switch a{min-width:34px;min-height:34px}.rb-language-switch{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#rb-welcome-character .rb-face-frame,#rb-welcome-character.is-arrived .rb-face-frame,.rb-welcome-speaking #rb-welcome-character.is-arrived .rb-face-frame{transform:scale(.96);transition:none}}
+
+/* R38: preserve the whole approved sprite, including both hands, in either orientation. */
+#rb-welcome-character{height:230px!important;overflow:visible;align-items:center;justify-content:center;display:flex}
+#rb-welcome-character>.rb-face{width:230px;height:230px;overflow:visible}
+@media(max-width:640px){#rb-welcome-character{height:210px!important}#rb-welcome-character>.rb-face{width:210px;height:210px}}
+@media(orientation:landscape) and (max-height:520px){#rb-welcome-character{height:200px!important}#rb-welcome-character>.rb-face{width:200px;height:200px}}
+
+.hero .rb-official-slogan {
+  font-family: var(--font-body);
+  font-size: clamp(1.85rem, 4.35vw, 3.75rem);
+  line-height: 1.16;
+  letter-spacing: -.04em;
+}
+.rb-services-section .rb-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rb-services-section .step {min-width: 0;}
+@media (max-width: 550px) {
+  .rb-services-section .rb-service-grid {grid-template-columns: 1fr;}
+}

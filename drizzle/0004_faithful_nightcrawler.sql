@@ -1,0 +1,1 @@
+ALTER TABLE `communications` ADD `quote_data` text;

@@ -1,0 +1,13 @@
+services:
+  remi:
+    build: .
+    env_file: .env.local
+    environment:
+      DATABASE_URL: file:/app/data/remi.db
+    ports:
+      - "3000:3000"
+    volumes:
+      - remi-data:/app/data
+    restart: unless-stopped
+volumes:
+  remi-data:

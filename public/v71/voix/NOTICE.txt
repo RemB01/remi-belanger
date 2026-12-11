@@ -1,0 +1,4 @@
+Voix de synthèse préenregistrées pour les textes publics de la vitrine.
+Français canadien : Microsoft fr-CA-AntoineNeural, débit −6 %, hauteur d’origine.
+Anglais canadien : Microsoft en-CA-LiamNeural, débit −3 %, hauteur d’origine.
+Source : Microsoft Edge TTS, edge-tts 7.3.1. Animation de la bouche calculée sur les pistes finales.

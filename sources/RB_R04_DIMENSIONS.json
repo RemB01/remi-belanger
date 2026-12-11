@@ -1,0 +1,29 @@
+{
+  "doyon_references": [
+    "Capture d’écran 2026-09-25 à 12.12.06.png",
+    "Capture d’écran 2026-09-24 à 14.03.22.png"
+  ],
+  "measurement": "thresholded raster edge distances, approximate; ratio confirmed on two image sizes",
+  "measured_ratios": [
+    0.04506939094329986,
+    0.045500397988034236
+  ],
+  "target_visible_gap_ratio_to_body_height": 0.0453,
+  "body_height_svg_units": 260,
+  "target_visible_gap_svg_units": 11.778,
+  "mesh_bevel_compensation_per_side_svg_units": 1.415,
+  "roof_stroke_before": 18,
+  "roof_stroke_after": 22,
+  "orange_pieces": {
+    "r-insert": {
+      "trim_svg_units": 10.358579568564892,
+      "minimum_contour_distance_svg_units": 14.608000035470683,
+      "path": "M50.00000 237.35858L110.00000 283.35858L110.00000 370.00000L50.00000 370.00000Z"
+    },
+    "b-insert": {
+      "trim_svg_units": 10.608000084757805,
+      "minimum_contour_distance_svg_units": 14.608000084757805,
+      "path": "M372.00000 110.00000L419.39200 110.00000L419.39200 272.95255L372.00000 237.00000Z"
+    }
+  }
+}

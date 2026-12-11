@@ -1,0 +1,8 @@
+/* R12 — slimmer category buttons with rounded ends and a fine raised edge. */
+.site-header .header-universes{gap:8px}
+.site-header .header-universes a,.site-header .header-universes a:hover,.site-header .header-universes a.is-selected,.site-header .header-universes a:active{width:auto;min-width:0;min-height:30px;padding:5px 9px;border:1px solid #082b57;border-top-color:#496b8e;border-radius:999px;background:linear-gradient(#174575,#082b57);color:#fff;font-size:11px;line-height:1.4;box-shadow:inset 0 1px 0 #ffffff30,inset 0 -1px 1px #0002,0 1px 0 #041b36,0 2px 3px #082b5714;transform:none}
+.site-header .header-universes a:hover{background:linear-gradient(#205181,#123f70)}
+.site-header .header-universes a:active,.site-header .header-universes a.is-selected{background:linear-gradient(#082b57,#123f70);box-shadow:inset 0 2px 3px #0004,0 1px 0 #fff}
+.site-header .header-universes a:before{top:-7px;bottom:-7px}
+@media(max-width:640px){.site-header .header-universes{gap:7px}.site-header .header-universes a,.site-header .header-universes a:hover,.site-header .header-universes a.is-selected,.site-header .header-universes a:active{font-size:12px;padding-inline:7px}}
+@media(max-width:360px){.site-header .header-universes{gap:6px}}

@@ -1,0 +1,9 @@
+'use client';
+import {useEffect,useState} from 'react';
+export default function PhotoAlerts({locale='fr'}:{locale?:'fr'|'en'}){
+ const [items,setItems]=useState<{id:string;message:string;origin?:string}[]>([]),[error,setError]=useState('');
+ useEffect(()=>{let active=true;async function refresh(){try{const sync=await fetch('/api/gestion/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sync'})});if(!sync.ok)throw new Error('Alertes indisponibles');const r=await fetch('/api/gestion/notifications',{cache:'no-store'});if(!r.ok)throw new Error('Alertes indisponibles');const d=await r.json();if(active){setItems(d.notifications);setError('');}}catch{if(active)setError(locale==='en'?'Photo alerts could not be refreshed.':'Impossible d’actualiser les demandes de photos.');}}
+ void refresh();const visible=()=>{if(document.visibilityState==='visible')void refresh();};document.addEventListener('visibilitychange',visible);return()=>{active=false;document.removeEventListener('visibilitychange',visible);};},[locale]);
+ if(!items.length&&!error)return null;
+ return <section className="erp-callout" aria-label={locale==='en'?'Photo requests':'Demandes de photos'}><h2>{locale==='en'?'A photo for your social posts?':'Une photo pour tes publications ?'}</h2>{error&&<p role="status">{error}</p>}{items.map(item=><article key={item.id}><p>{item.message}</p><button onClick={async()=>{const r=await fetch('/api/gestion/'+(item.origin==='growth'?'growth':'social'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:item.origin==='growth'?'photo-seen':'read-notification',id:item.id})});if(r.ok)setItems(items.filter(x=>x.id!==item.id));}}>{locale==='en'?'Mark as read':'Marquer comme lue'}</button></article>)}<p><a href={locale==='en'?'/en/gestion?view=social':'/gestion?view=social'}>{locale==='en'?'Add a job photo':'Ajouter une photo de chantier'}</a></p></section>;
+}

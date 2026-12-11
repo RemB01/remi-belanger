@@ -1,0 +1,169 @@
+.v65 .v73-case {
+  max-width:1120px;
+  margin-inline:auto;
+}
+.v73-case-card {
+  padding:clamp(12px, 3.2vw, 28px);
+  overflow:hidden;
+}
+.v73-case-figure {
+  margin:0;
+  text-align:center;
+  background:radial-gradient(ellipse at 49% 42%,#35597555,transparent 73%);
+}
+.v73-roof-plan {
+  display:block;
+  width:100%;
+  max-height:clamp(220px, 42vh, 410px);
+  height:auto;
+  overflow:visible;
+}
+.v73-case-figure figcaption {
+  color:var(--v62-muted);
+  font-size:.74rem;
+  line-height:1.35;
+  padding:3px 0 14px;
+}
+.v73-roof-frame,
+.v73-roof-detail,
+.v73-roof-accent,
+.v73-roof-guides,
+.v73-roof-callout {
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.v73-roof-frame {stroke:#b2cade;stroke-width:1.5;}
+.v73-roof-detail {stroke:#a2b9cf;stroke-width:1.2;opacity:.80;}
+.v73-roof-accent {stroke:#ffad79;stroke-width:1.85;}
+.v73-roof-guides {stroke:#83a2bf;stroke-width:.8;stroke-dasharray:4 7;opacity:.28;}
+.v73-roof-layer[data-visible='false'] {opacity:0;}
+.v73-roof-layer[data-visible='true'] {opacity:1;}
+.v73-roof-callout {stroke:#ff9d67;stroke-width:1.7;opacity:0;}
+.v73-roof-callout circle {fill:#ffd2ae;stroke:#e97d49;}
+.v73-roof-layer[data-current='true'] .v73-roof-callout {opacity:1;}
+@media (prefers-reduced-motion:no-preference) {
+  .v73-roof-layer,.v73-roof-callout {transition:opacity .33s ease;}
+  .v73-roof-layer:not([data-layer='0'])[data-current='true'] {
+    animation:v73-layer-in .48s ease-out both;
+  }
+}
+@keyframes v73-layer-in {
+  from {opacity:0;transform:translateY(-9px);}
+  to {opacity:1;transform:none;}
+}
+.v73-case-steps {
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  padding:0;
+  margin:0;
+}
+.v73-case-steps li {min-width:0;}
+.v73-case-steps button {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:100%;
+  min-height:44px;
+  padding:6px 8px;
+  border:1px solid #9bb8d044;
+  border-radius:7px;
+  text-align:start;
+  color:#e5edf6;
+  background:#14253785;
+  font-size:clamp(.69rem,1.7vw,.85rem);
+}
+.v73-case-steps button:hover {border-color:#adc3d985;}
+.v73-case-steps button[aria-current] {
+  color:#fff;
+  border-color:#ff9b6b;
+  background:#273e54;
+}
+.v73-case-steps button span {
+  color:#ffb68c;
+  font-variant-numeric:tabular-nums;
+}
+.v73-case-story {
+  grid-area:story;
+  min-width:0;
+  padding:6px 2px 0;
+}
+.v73-case-story h2 {
+  margin:0 0 5px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:clamp(1.05rem,3.3vw,1.48rem);
+  line-height:1.22;
+  color:#fff;
+  letter-spacing:-.018em;
+}
+.v73-case-story p,.v73-case-audio-status {
+  margin:0;
+  color:var(--v62-muted);
+  font-size:clamp(.83rem,2.8vw,.99rem);
+  line-height:1.53;
+}
+.v73-case-audio-status {margin-top:10px;}
+.v73-case-actions,.v73-case-contact {
+  display:flex;
+  align-items:center;
+  gap:4px 14px;
+  flex-wrap:wrap;
+}
+.v73-case-actions {
+  justify-content:center;
+}
+.v73-case-contact {
+  justify-content:center;
+  margin-top:clamp(17px,4vw,32px);
+}
+@media (max-width:570px) {
+  .v73-case-steps {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .v73-case-steps button {font-size:.76rem;}
+  .v73-case-figure figcaption {padding-bottom:10px;}
+}
+
+.v76-case-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(240px,31%,345px);
+  grid-template-areas:"plan portrait" "story portrait";
+  align-items:center;
+  gap:12px clamp(16px,4vw,40px);
+}
+.v73-case-card {grid-area:plan;}
+.v79-case-narrator {
+  grid-area:portrait;
+  display:grid;
+  min-width:0;
+}
+.v79-case-narrator .v73-case-avatar {width:100%;}
+.v74-case-composer {margin-top:16px;}
+.v74-case-question,.v74-case-reply {
+  margin:8px 0 0;
+  color:var(--v62-muted);
+  overflow-wrap:anywhere;
+  font-size:.88rem;
+}
+.v74-case-reply {color:#fff;}
+.v73-case-audio-status:empty {display:none;}
+@media (max-width:750px) {
+  .v65 .v73-case .v62-section-heading {margin-bottom:16px;}
+  .v76-case-grid {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"portrait" "plan" "story";
+    gap:14px;
+  }
+  .v79-case-narrator {
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    align-items:center;
+    gap:8px;
+    width:min(100%,440px);
+    justify-self:center;
+  }
+  .v73-case-actions .v62-pill {
+    min-height:44px;
+    gap:5px;
+    padding:7px 9px;
+    font-size:.79rem;
+  }
+}

@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {torontoInstant,calendarFile,requestsCSV,foldICS,smsRecipientURL} from '../app/exports.mjs';
+test('agenda respecte l’hiver et l’été du Québec',()=>{assert.equal(new Date(torontoInstant('2026-11-23','09:00')).toISOString(),'2026-11-23T14:00:00.000Z');assert.equal(new Date(torontoInstant('2026-07-23','09:00')).toISOString(),'2026-07-23T13:00:00.000Z');});
+test('heures de transition ambiguës ou absentes refusées',()=>{assert.throws(()=>torontoInstant('2026-03-08','02:30'));assert.throws(()=>torontoInstant('2026-11-01','01:30'));assert.throws(()=>torontoInstant('2026-02-30','09:00'));});
+test('ICS échappe les champs et conserve le statut provisoire',()=>{const p={appointment_date:'2026-11-23',appointment_time:'09:00',appointment_duration:60,appointment_status:'À confirmer',site_address:'Rue\nBEGIN:VEVENT'};const ics=calendarFile(p,'Client; essai','id',0);assert.match(ics,/STATUS:TENTATIVE/);assert.match(ics,/DTSTART:20261123T140000Z/);assert.equal(ics.split('\r\n').filter(l=>l==='BEGIN:VEVENT').length,1);assert.throws(()=>calendarFile({...p,appointment_status:'Annulé'}));});
+test('lignes UTF-8 pliées à 75 octets maximum',()=>{for(const l of foldICS('SUMMARY:'+ 'Rémi'.repeat(70)).split('\r\n'))assert.ok(new TextEncoder().encode(l).length<=75);});
+test('export CSV neutralise formules et guillemets',()=>{const csv=requestsCSV([{name:'=1+1',email:'a"b',description:'\n@command'}]);assert.ok(csv.includes('"\'=1+1"'));assert.ok(csv.includes('a""b'));assert.ok(csv.includes("'\n@command"));});
+test('SMS ne reçoit qu’un numéro, jamais une commande',()=>{assert.equal(smsRecipientURL('+1 (514) 555-0100'),'sms:+15145550100');assert.equal(smsRecipientURL('555?body=bad'),'');});

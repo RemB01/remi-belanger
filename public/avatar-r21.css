@@ -1,0 +1,21 @@
+/* R21 — illustrated welcome and a quieter photographic biography. */
+.rb-welcome{width:min(100%,440px);justify-self:center;align-self:center;min-width:0;text-align:center}
+.rb-avatar-stage{height:300px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 85%,#dce9f1 0,transparent 64%);border-bottom:1px solid #082b5720}
+.rb-avatar-stage img{width:auto;height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 5px #082b5712);animation:rb-avatar-arrive .75s ease-out both}
+.rb-welcome-copy{padding:22px 6px 0}
+.rb-welcome .eyebrow{justify-content:center;margin:0 0 12px;font-size:14px}
+.rb-welcome h2{font-size:clamp(23px,2.2vw,30px);line-height:1.2;letter-spacing:-.03em}
+.rb-welcome-copy>p:not(.eyebrow){font-size:16px;line-height:1.5;color:#53677a;margin:12px 0 18px}
+.rb-welcome-choices{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.rb-welcome-choices a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 15px;border:1px solid #244c72;border-radius:999px;background:linear-gradient(#24537c,#082b57);color:#fff;font:600 14px/1.3 var(--font-body);text-decoration:none;box-shadow:inset 0 1px 0 #ffffff35,0 3px 5px #082b571c}
+.rb-welcome-choices a:hover,.rb-welcome-choices a.is-selected{background:#123e66;box-shadow:inset 0 2px 4px #0003}
+.rb-welcome-choices a:focus-visible{outline:3px solid #ff5a0a;outline-offset:4px}
+.rb-biography{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);align-items:center;gap:70px;padding-block:35px 64px;border-top:1px solid #dbe4eb}
+.rb-bio-photo{margin:0;text-align:center;padding:18px 20px 12px;border-radius:16px;background:linear-gradient(145deg,#eaf0f4,#d6e1e9);box-shadow:inset 0 1px 0 #fff,0 8px 22px #082b570a}
+.rb-bio-photo img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}
+.rb-bio-photo figcaption{font:600 16px/1.4 var(--font-body);color:#082b57;margin-top:12px}
+.rb-bio-copy{max-width:600px}.rb-bio-copy .eyebrow{margin-bottom:15px}.rb-bio-copy p:not(.eyebrow){font-size:18px;line-height:1.7;color:#5f6f7e}.rb-bio-copy .btn{margin-top:8px}
+@keyframes rb-avatar-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.rb-avatar-stage{height:260px}.rb-biography{gap:32px;grid-template-columns:minmax(160px,250px) minmax(0,1fr)}}
+@media(max-width:640px){.hero .rb-welcome{order:2;width:100%;max-width:390px}.rb-avatar-stage{height:240px}.rb-welcome-copy{padding-top:18px}.rb-welcome-choices{gap:7px}.rb-welcome-choices a{padding-inline:12px;font-size:14px}.rb-biography{grid-template-columns:1fr;gap:27px;padding-block:32px 42px}.rb-bio-photo{max-width:250px;justify-self:center}.rb-bio-photo img{max-height:300px}.rb-bio-copy p:not(.eyebrow){font-size:17px}.rb-bio-copy h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.rb-avatar-stage img{animation:none}}
