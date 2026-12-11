@@ -1,0 +1,21 @@
+name: Decompresser ZIP
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o remi-belanger-v79-console-claire.zip
+          if [ -d "remi-belanger-v79" ]; then
+            cp -rf remi-belanger-v79/* remi-belanger-v79/.[!.]* . 2>/dev/null || true
+            rm -rf remi-belanger-v79
+          fi
+          rm -f remi-belanger-v79-console-claire.zip
+          git config user.name "RemB01"
+          git config user.email "info.remibelanger@gmail.com"
+          git add -A
+          git commit -m "Decompression du site"
+          git push
