@@ -273,7 +273,13 @@ test('public bilingual pages render the approved V79 and use the current guide a
   assert.match(html,/class="v62-opening"/);
   assert.match(html,/\/v70\/logo-rb\.jpg/);
   assert.match(html,/\/v65\/layout\.css/);
-  assert.ok(html.includes(slogan[locale]),locale);
+  const [trade, quote]=slogan[locale].split(' — ', 2);
+  assert.match(html,/<span class="rb-header-name">Rémi Bélanger<\/span>/);
+  assert.ok(html.includes('<h1 id="v62-home-title" class="rb-opening-trade">'+trade+'</h1>'),locale);
+  assert.ok(html.includes('<p class="rb-opening-quote"><q>'+quote+'</q></p>'),locale);
+  assert.ok(html.includes('<p class="rb-opening-proof">'+(locale==='fr'
+   ? 'Je prépare le travail avec rigueur, je choisis la bonne technique et je soigne les finitions.'
+   : 'I plan the work carefully, choose the right technique and pay attention to the finishing touches.')+'</p>'),locale);
   assert.doesNotMatch(html,/Saint[-‑– ]Bruno|25\s+ans|300\s+(projets|projects)|25[,\s]?000|100\s*%\s*(à temps|on time)|satisfaction\s*5\s*\/\s*5/i);
   for(const clip of ['agent','expertise']){
    const audio=await fetch(origin+'/v79/voix/'+locale+'-'+clip+'.mp3');

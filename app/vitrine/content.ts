@@ -9,6 +9,7 @@ export const content = {
   fr: {
     lang: 'fr-CA',
     trades: slogan.fr,
+    openingProof: 'Je prépare le travail avec rigueur, je choisis la bonne technique et je soigne les finitions.',
     area: 'Montréal & environs', home: 'Accueil', skip: 'Aller au contenu', navLabel: 'Navigation principale',
     nav: { approche: 'Approche', 'etude-de-cas': 'Étude de cas', expertise: 'Expertise', contact: 'Contact' },
     menu: 'Menu', explore: 'Découvrir l’expérience',
@@ -46,6 +47,7 @@ export const content = {
   en: {
     lang: 'en-CA',
     trades: slogan.en,
+    openingProof: 'I plan the work carefully, choose the right technique and pay attention to the finishing touches.',
     area: 'Montréal & surrounding areas', home: 'Home', skip: 'Skip to content', navLabel: 'Main navigation',
     nav: { approche: 'Our approach', 'etude-de-cas': 'Case study', expertise: 'Expertise', contact: 'Contact' },
     menu: 'Menu', explore: 'Explore the experience',

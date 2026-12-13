@@ -20,6 +20,7 @@ const isPresentation=(view:View)=>view==='approche'||view==='expertise'||view===
 
 export default function Experience({locale}:{locale:Locale}) {
   const c=content[locale];
+  const [openingTrade, openingQuote] = c.trades.split(' — ', 2);
   const [view,setView]=useState<View>('accueil');
   const [menu,setMenu]=useState(false);
   const [active,setActive]=useState(false);
@@ -282,6 +283,7 @@ export default function Experience({locale}:{locale:Locale}) {
     <header className="v62-header">
       <a className="v74-header-logo" href={mainLink('accueil')} aria-label={`Rémi Bélanger — ${c.home}`} onClick={event=>{event.preventDefault();navigate('accueil');}}>
         <Monogram animated header/>
+        <span className="rb-header-name">Rémi Bélanger</span>
       </a>
       <button className="v62-menu v62-quiet" type="button" aria-expanded={menu} aria-controls="v62-nav" onClick={()=>setMenu(!menu)}><Icon name={menu?'close':'menu'}/><span>{c.menu}</span></button>
       <a className="v62-language" href={localeLink} hrefLang={locale==='fr'?'en-CA':'fr-CA'} aria-label={languageLabel} lang={locale==='fr'?'en-CA':'fr-CA'}>{locale==='fr'?'EN':'FR'}</a>
@@ -296,7 +298,11 @@ export default function Experience({locale}:{locale:Locale}) {
       <div className="v65-content">
       {view==='accueil'&&<section className="v62-opening" aria-labelledby="v62-home-title">
         <Monogram animated/>
-        <h1 id="v62-home-title">{c.trades}</h1>
+        <div className="rb-opening-copy">
+          <h1 id="v62-home-title" className="rb-opening-trade">{openingTrade}</h1>
+          <p className="rb-opening-quote"><q>{openingQuote}</q></p>
+          <p className="rb-opening-proof">{c.openingProof}</p>
+        </div>
         <button type="button" className="v62-pill v62-discover" onClick={startExperience}>{c.explore}<Icon name="arrow"/></button>
       </section>}
       {view==='agent'&&<section className="v62-dialogue" aria-label={c.agent}>
