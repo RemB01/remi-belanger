@@ -5,6 +5,7 @@ import {vitrineLanguages, vitrineUrls} from './vitrine/seo';
 
 export const metadata:Metadata={
   robots:{index:true,follow:true},
+  verification:{google:'DvY0txNrxDjqLDgL9-BQ5NIrZc2TTyuYb2rT683jlog'},
   alternates:{canonical:vitrineUrls['fr-CA'],languages:vitrineLanguages},
 };
 
